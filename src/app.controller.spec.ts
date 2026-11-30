@@ -15,8 +15,9 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('should be defined and expose redirectToDocs', () => {
+      expect(appController).toBeDefined();
+      expect(appController.redirectToDocs()).toBeUndefined();
     });
   });
 });

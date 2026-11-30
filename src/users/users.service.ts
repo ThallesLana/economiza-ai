@@ -12,6 +12,15 @@ import { validateUUID } from 'src/common/utils/validate-uuid.util';
 import { CreateUserDto } from './dto/create-user.dto';
 import { hashPassword } from 'src/common/utils/password.util';
 
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    (error as { code?: unknown }).code === '23505'
+  );
+}
+
 @Injectable()
 export class UsersService {
   constructor(
@@ -32,7 +41,7 @@ export class UsersService {
 
       return UserResponseDto.fromEntity(savedUser);
     } catch (error) {
-      if (error.code === '23505') {
+      if (isUniqueViolation(error)) {
         throw new ConflictException('Email or Phone already exists');
       }
       throw error;
@@ -75,7 +84,7 @@ export class UsersService {
 
       return this.repository.save(user);
     } catch (error) {
-      if (error.code === '23505') {
+      if (isUniqueViolation(error)) {
         throw new ConflictException('Email already exists');
       }
       throw error;

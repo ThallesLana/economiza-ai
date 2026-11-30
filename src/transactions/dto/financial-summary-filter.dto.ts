@@ -18,12 +18,12 @@ export class FinancialSummaryFilterDto {
   _atLeastOne!: any;
   @IsOptional()
   @IsDateString()
-  @ValidateIf((o) => !o.year)
+  @ValidateIf((o: FinancialSummaryFilterDto) => !o.year)
   startDate?: string;
 
   @IsOptional()
   @IsDateString()
-  @ValidateIf((o) => !o.year)
+  @ValidateIf((o: FinancialSummaryFilterDto) => !o.year)
   endDate?: string;
 
   @IsOptional()
@@ -31,18 +31,18 @@ export class FinancialSummaryFilterDto {
   categoryId?: string;
 
   @IsOptional()
-  @Transform(({ value }) => parseInt(value))
+  @Transform(({ value }) => parseInt(String(value), 10))
   @IsInt()
   @Min(2000)
   @Max(new Date().getFullYear())
-  @ValidateIf((o) => !o.startDate && !o.endDate)
+  @ValidateIf((o: FinancialSummaryFilterDto) => !o.startDate && !o.endDate)
   year?: number;
 
   @IsOptional()
-  @Transform(({ value }) => parseInt(value))
+  @Transform(({ value }) => parseInt(String(value), 10))
   @IsInt()
   @Min(1)
   @Max(12)
-  @ValidateIf((o) => o.year)
+  @ValidateIf((o: FinancialSummaryFilterDto) => Boolean(o.year))
   month?: number;
 }
